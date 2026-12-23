@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FacePulse | See the Unseen</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <header>
+        <h1>Face<span>Pulse</span></h1>
+        <p>SEE THE UNSEEN</p>
+    </header>
+
+    <main>
+        <h2>Zbulo ritmin e zemrës tënde</h2>
+
+        <p>
+            Vlerëso pulsin nëpërmjet kamerës,
+            pa kontakt fizik.
+        </p>
+
+        <button id="startBtn">
+            Fillo skanimin
+        </button>
+
+        <video id="video" autoplay muted playsinline></video>
+
+        <div id="result">
+            <h2>-- BPM</h2>
+            <p>Rrahje për minutë</p>
+        </div>
+
+        <canvas id="graph"></canvas>
+
+    </main>
+
+    <footer>
+        FacePulse • Science Festival 2027
+    </footer>
+
+</body>
+</html>
