@@ -1,32 +1,34 @@
 <!DOCTYPE html>
 <html lang="sq">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
 
-    <title>FacePulse 4.0 | See the Unseen</title>
+<title>FacePulse | See the Unseen</title>
 
-    <style>* {
+<style>
+* {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
 body {
-    background: linear-gradient(135deg, #0B1533, #101F42);
+    background: linear-gradient(135deg,#0B1533,#101F42);
     color: white;
-    font-family: Arial, sans-serif;
+    font-family: Arial,sans-serif;
     min-height: 100vh;
     text-align: center;
-    padding: 30px 15px;
+    padding: 18px 12px;
 }
 
 header {
-    margin-bottom: 35px;
+    margin-bottom: 18px;
 }
 
 header h1 {
-    font-size: 55px;
+    font-size: 41px;
     font-weight: bold;
     letter-spacing: -2px;
 }
@@ -43,23 +45,23 @@ header p {
 }
 
 main {
-    max-width: 700px;
+    max-width: 510px;
     margin: auto;
     background: #142447;
-    padding: 35px;
+    padding: 20px 16px;
     border-radius: 25px;
     border: 1px solid #26466B;
     box-shadow: 0 15px 40px #00000040;
 }
 
 main h2 {
-    font-size: 26px;
-    margin-bottom: 15px;
+    font-size: 21px;
+    margin: 6px auto;
 }
 
 main p {
     color: #B5C9E3;
-    font-size: 16px;
+    font-size: 14px;
     line-height: 1.6;
 }
 
@@ -67,12 +69,12 @@ button {
     background: #00E5C3;
     color: #0B1533;
     border: none;
-    padding: 16px 40px;
+    padding: 13px 25px;
     border-radius: 30px;
     font-size: 17px;
     font-weight: bold;
     cursor: pointer;
-    margin: 25px 0;
+    margin: 12px auto;
     transition: 0.3s;
 }
 
@@ -82,366 +84,1498 @@ button:hover {
     box-shadow: 0 0 20px #00E5C350;
 }
 
+button:disabled {
+    opacity: 0.55;
+}
+
 video {
     width: 100%;
-    max-width: 500px;
-    border-radius: 20px;
-    border: 2px solid #00E5C3;
-    display: none;
-    margin: 15px auto;
+    display: block;
     transform: scaleX(-1);
+}
+
+#stage {
+    position: relative;
+    margin: 0 auto;
+    width: min(100%,340px);
+    overflow: hidden;
+    border-radius: 16px;
+}
+
+#stage i {
+    position: absolute;
+    border: 2px solid #21f4cb;
+    border-radius: 8px;
+    box-shadow: 0 0 0 1px #06183280;
+}
+
+#fpStatus {
+    font-size: 16px;
+    color: #75ffe1;
+    font-weight: bold;
+    margin: 8px 0;
 }
 
 #result {
     background: #0B1533;
     border-radius: 20px;
-    padding: 25px;
-    margin-top: 20px;
+    padding: 12px;
+    margin: 8px auto;
 }
 
 #result h2 {
-    font-size: 48px;
+    font-size: 28px;
     color: #00E5C3;
 }
 
 canvas {
     width: 100%;
-    height: 150px;
+    height: 74px;
     background: #0B1533;
     border-radius: 15px;
-    margin-top: 20px;
+    margin-top: 8px;
+}
+
+progress {
+    width: 100%;
+    height: 9px;
+    accent-color: #00e5c3;
+}
+
+#tag {
+    color: #71ffe0;
+    font: bold 12px Arial;
+    letter-spacing: 2px;
+}
+
+#legal {
+    font-size: 12px;
+    margin: 12px auto 0;
+    color: #c2d5ee;
+}
+
+#lamp {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 15px;
+    margin: 12px 0;
+}
+
+#lamp input {
+    width: 20px;
+    height: 20px;
+    accent-color: #00b59d;
+}
+
+body.fill {
+    background: #ffffff;
+    color: #102144;
+}
+
+.fill header p,
+.fill footer {
+    color: #254060;
+}
+
+.fill main {
+    background: #fff;
+    color: #102144;
+    border: 0;
+    box-shadow: none;
+    padding: 6px;
+}
+
+.fill #fpStatus,
+.fill #tag,
+.fill main p,
+.fill #legal {
+    color: #085353;
+}
+
+.fill #result {
+    background: #ecf5f8;
+}
+
+.fill #result h2 {
+    color: #005d59;
+}
+
+.fill #graph {
+    background: #edf5fa;
+}
+
+#meter {
+    font-size: 14px;
+    font-weight: bold;
+    padding: 6px;
 }
 
 footer {
     margin-top: 30px;
     font-size: 13px;
     color: #91A4C2;
-}</style>
-    
+}
+
+[hidden] {
+    display: none !important;
+}
+</style>
 </head>
 
 <body>
 
-    <header>
-        <h1>Face<span>Pulse</span></h1>
-        <p>SEE THE UNSEEN</p>
-    </header>
+<header>
+    <h1>Face<span>Pulse</span></h1>
+    <p>SEE THE UNSEEN</p>
+</header>
 
-    <main>
-        <h2>Zbulo ritmin e zemrës tënde</h2>
+<main>
 
-        <p>
-            Vlerëso pulsin nëpërmjet kamerës,
-            pa kontakt fizik.
-        </p>
+    <div id="tag">DRITË E BRENDSHME</div>
 
-        <button id="startBtn">
-            Fillo skanimin
-        </button>
+    <h2>Zbulo ritmin e zemrës tënde</h2>
 
+    <p id="intro">
+        Mbështete telefonin përballë fytyrës.
+        Matja ka tri pjesë nga 14 sekonda.
+    </p>
+
+    <label id="lamp">
+        <input type="checkbox" id="fill" checked>
+        Dritë e bardhë nga ekrani
+    </label>
+
+    <p id="meter" hidden></p>
+
+    <div id="stage" hidden>
         <video id="video" autoplay muted playsinline></video>
+    </div>
 
-        <div id="result">
-            <h2>-- BPM</h2>
-            <p>Rrahje për minutë</p>
+    <p id="fpStatus" role="status"></p>
+
+    <progress id="bar" max="42" value="0" hidden>
+    </progress>
+
+    <div id="adjust" hidden>
+
+        <label for="height">
+            Pozicioni i kornizës së ballit
+        </label>
+
+        <div style="
+            display:flex;
+            align-items:center;
+            gap:12px;
+            margin:6px 0;">
+
+            Poshtë
+
+            <input
+                type="range"
+                min="35"
+                max="98"
+                value="65"
+                id="height"
+                style="
+                    flex:1;
+                    min-width:50px;
+                    accent-color:#00e5c3;
+                    height:32px;">
+
+            Lart
+
         </div>
 
-        <canvas id="graph"></canvas>
+        <button id="go" type="button" disabled>
+            Nis matjen
+        </button>
 
-    </main>
+    </div>
 
-    <footer>
-        FacePulse • Science Festival 2027
-    </footer>
+    <button id="startBtn">
+        Hap kamerën
+    </button>
+
+    <div id="result" hidden>
+        <h2>-- BPM</h2>
+        <p>Rrahje për minutë</p>
+    </div>
+
+    <canvas id="graph" hidden></canvas>
+
+    <p id="legal">
+        Prototip shkollor • Jo për përdorim mjekësor.
+        <br>
+        Videoja nuk ruhet.
+        Interneti duhet për modelin e fytyrës.
+    </p>
+
+</main>
+
+<footer>
+    FacePulse • Science Festival 2027
+</footer>
 
 <script>
-// FacePulse 4.0 • Eksperiment shkollor. Videoja përpunohet në pajisje.
+
 (() => {
+
 "use strict";
-const avg=a=>a.reduce((s,x)=>s+x,0)/a.length;
-const med=a=>[...a].sort((a,b)=>a-b)[Math.floor(a.length/2)];
-const rms=a=>Math.sqrt(avg(a.map(x=>x*x)));
 
-// Projekto ngjyrat e normalizuara në dy sinjale. Dritare 1.6 s me mbivendosje.
+const avg = a =>
+    a.reduce((s,x) => s+x,0)/a.length;
+
+const med = a =>
+    [...a].sort((a,b) => a-b)[Math.floor(a.length/2)];
+
+const rms = a =>
+    Math.sqrt(avg(a.map(x => x*x)));
+
+// ALGORITMI POS
+
 function pos(rows,k){
-  const rgb=rows.map(p=>p.rgb[k]), y=rows.map(()=>0), count=y.slice();
-  for(let i=0;i<rows.length;i++){
-    let j=i;
-    while(j<rows.length&&rows[j].t-rows[i].t<1.6) j++;
-    if(j-i<12||rows[j-1].t-rows[i].t<1.45) continue;
-    const block=rgb.slice(i,j);
-    const m=[0,1,2].map(c=>avg(block.map(p=>p[c])));
-    if(Math.min(...m)<5)continue;
-    const a=[],b=[];
-    for(const p of block){
-      const [r,g,z]=p.map((v,c)=>v/m[c]);
-      a.push(g-z); b.push(g+z-2*r);
+
+    const rgb = rows.map(p => p.rgb[k]);
+
+    const y = rows.map(() => 0);
+
+    const count = y.slice();
+
+    for(let i=0;i<rows.length;i++){
+
+        let j=i;
+
+        while(
+            j<rows.length &&
+            rows[j].t-rows[i].t<1.6
+        ) j++;
+
+        if(
+            j-i<12 ||
+            rows[j-1].t-rows[i].t<1.45
+        ) continue;
+
+        const block = rgb.slice(i,j);
+
+        const m = [0,1,2].map(c =>
+            avg(block.map(p => p[c]))
+        );
+
+        if(Math.min(...m)<5) continue;
+
+        const a=[];
+        const b=[];
+
+        for(const p of block){
+
+            const [r,g,z] = p.map(
+                (v,c) => v/m[c]
+            );
+
+            a.push(g-z);
+
+            b.push(g+z-2*r);
+        }
+
+        const alpha = Math.min(
+            5,
+            rms(a)/(rms(b)+1e-9)
+        );
+
+        for(let n=i;n<j;n++){
+
+            y[n] += a[n-i]+alpha*b[n-i];
+
+            count[n]++;
+        }
     }
-    const alpha=Math.min(5,rms(a)/(rms(b)+1e-9));
-    for(let n=i;n<j;n++){
-      y[n]+=a[n-i]+alpha*b[n-i];count[n]++;
-    }
-  }
-  return y.map((x,i)=>x/Math.max(1,count[i]));
+
+    return y.map(
+        (x,i) => x/Math.max(1,count[i])
+    );
 }
 
-// Vlerëso ritmin nga koha reale e pamjeve, pa supozuar FPS konstant.
+// ANALIZA E FREKUENCËS
+
 function peak(rows,signal){
-  const mid=med(signal), limit=6*med(signal.map(x=>Math.abs(x-mid)));
-  if(!(limit>0.00004))return null;
-  const s=signal.map((v,i)=>Math.max(-limit,Math.min(limit,v-mid))*
-    Math.sin(Math.PI*i/(signal.length-1))**2);
-  const energy=avg(s.map(x=>x*x));
-  const spectrum=[];
-  for(let bpm=40;bpm<=190;bpm++){
-    let a=0,b=0;
-    rows.forEach((p,i)=>{
-      const phi=Math.PI*bpm*p.t/30;
-      a+=s[i]*Math.cos(phi); b+=s[i]*Math.sin(phi);
-    });
-    spectrum.push(2*(a*a+b*b)/(energy*s.length*s.length));
-  }
-  const max=Math.max(...spectrum), i=spectrum.indexOf(max);
-  const next=Math.max(...spectrum.filter((_,j)=>Math.abs(i-j)>10));
-  if(max<.10||max<med(spectrum)*8||max<next*1.35||i<5||i>140)return null;
-  return i+40;
-}
-function segment(rows){
-  if(rows.length<105||rows.at(-1).t-rows[0].t<9.5||
-    rows.some((p,i)=>i&&p.t-rows[i-1].t>.3))return 'A';
-  const peaks=[0,1,2].map(k=>peak(rows,pos(rows,k))).filter(Boolean);
-  if(peaks.length<2)return 'D';
-  peaks.sort((x,y)=>x-y);
-  let group=peaks;
-  if(peaks.at(-1)-peaks[0]>5){
-    if(peaks.length<3)return 'E';
-    const left=peaks[1]-peaks[0],right=peaks[2]-peaks[1];
-    if((left<=5)===(right<=5))return 'E';
-    group=left<=5?peaks.slice(0,2):peaks.slice(1);
-  }
-  if(group.length<2)return 'E';
-  return Math.round(avg(group));
-}
-function combine(parts){
-  const a=parts.filter(Number.isFinite);
-  if(a.length<2)return parts.find(x=>typeof x==='string');
-  if(Math.max(...a)-Math.min(...a)>7)return 'F';
-  return Math.round(avg(a));
-}
-if(typeof document==='undefined'){module.exports={segment,combine};return;}
 
-const $=id=>document.getElementById(id);
-const btn=$('startBtn'),video=$('video'),graph=$('graph'),result=$('result');
-const title=result.querySelector('h2'),note=result.querySelector('p');
-const style=document.createElement('style');
-style.textContent=`
-body{padding:18px 12px}header{margin-bottom:18px}header h1{font-size:41px}
-main{max-width:510px;padding:20px 16px}main h2{font-size:21px;margin:6px auto}
-main p{font-size:14px}button{margin:12px auto;padding:13px 25px}
-#stage{position:relative;margin:0 auto;width:min(100%,340px);overflow:hidden;border-radius:16px}
-#stage video{display:block;width:100%;margin:0;border:0;border-radius:0}
-#stage i{position:absolute;border:2px solid #21f4cb;border-radius:8px;box-shadow:0 0 0 1px #06183280}
-#fpStatus{font-size:16px;color:#75ffe1;font-weight:bold;margin:8px 0}
-#result{margin:8px auto;padding:12px}#result h2{font-size:28px}
-#graph{height:74px;margin-top:8px}progress{width:100%;height:9px;accent-color:#00e5c3}
-#tag{color:#71ffe0;font:bold 12px Arial;letter-spacing:2px}
-#legal{font-size:12px;margin:12px auto 0;color:#c2d5ee}
-[hidden]{display:none!important}`;
-document.head.append(style);
-const intro=document.querySelector('main > p');
-intro.textContent='Mbështete telefonin përballë fytyrës. Kontrollo kornizat para se të fillosh.';
-document.querySelector('main').insertAdjacentHTML('afterbegin','<div id="tag">FacePulse 4.0</div>');
-btn.insertAdjacentHTML('beforebegin','<div id="stage" hidden></div><p id="fpStatus" role="status"></p><progress id="bar" max="30" value="0" hidden></progress>');
-btn.insertAdjacentHTML('beforebegin','<div id="adjust" hidden><label for="height">Pozicioni i kornizës së ballit</label><div style="display:flex;align-items:center;gap:12px;margin:6px 0">Poshtë<input type="range" min="35" max="98" value="65" id="height" style="flex:1;min-width:50px;accent-color:#00e5c3;height:32px">Lart</div><button id="go" type="button" disabled>Nis matjen</button></div>');
-const adjust=$('adjust'),go=$('go'),height=$('height');
-btn.textContent='Hap kamerën';
-const stage=$('stage'),status=$('fpStatus'),bar=$('bar');
-stage.append(video); video.muted=true;video.playsInline=true;
-const marks=[0,1,2].map(()=>stage.appendChild(document.createElement('i')));
-graph.insertAdjacentHTML('afterend','<p id="legal">Prototip shkollor • Jo për përdorim mjekësor.<br>Videoja nuk ruhet. Interneti duhet për modelin e fytyrës.</p>');
-result.hidden=graph.hidden=true;
-graph.width=600;graph.height=110;
-const pen=graph.getContext('2d');
-const small=document.createElement('canvas');
-small.width=120;small.height=24;
-const ctx=small.getContext('2d',{willReadFrequently:true});
-let detector,stream,session=0,active=false,frame,timeout;
-async function load(){
-  const url='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14';
-  const {FaceDetector,FilesetResolver}=await import(url+'/vision_bundle.mjs');
-  const files=await FilesetResolver.forVisionTasks(url+'/wasm');
-  return FaceDetector.createFromOptions(files,{
-    baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/face_detector/blaze_face_short_range/float16/1/blaze_face_short_range.tflite'},
-    runningMode:'VIDEO',minDetectionConfidence:.68
-  });
-}
-// Llogarit zonat e ballit dhe faqeve sipas pozicionit të syve.
-function locate(w,h,now){
-  const faces=detector.detectForVideo(video,now).detections;
-  if(faces.length!==1)return faces.length?'Vetëm një fytyrë në ekran':'Shiko drejt kamerës';
-  const eyes=faces[0].keypoints.slice(0,2).sort((a,b)=>a.x-b.x);
-  const x=(eyes[0].x+eyes[1].x)*w/2,y=(eyes[0].y+eyes[1].y)*h/2;
-  const d=(eyes[1].x-eyes[0].x)*w;
-  if(d<Math.min(w,h)*.15)return 'Afrohu pak';
-  if(Math.abs(eyes[0].y-eyes[1].y)*h>d*.15)return 'Mbaje kokën drejt';
-  const rects=[[0,-height.value/100,.73,.24],[-.62,.45,.36,.29],[.62,.45,.36,.29]]
-    .map(([a,b,c,e])=>[x+(a-c/2)*d,y+(b-e/2)*d,c*d,e*d]);
-  if(rects.some(([a,b,c,e])=>a<0||b<0||a+c>w||b+e>h))return 'Vendose fytyrën në qendër';
-  return {x,y,d,rects};
-}
-function sample(rects){
-  rects.forEach((r,i)=>ctx.drawImage(video,...r,40*i,0,40,24));
-  const data=ctx.getImageData(0,0,120,24).data;
-  const zones=[[0,0,0],[0,0,0],[0,0,0]];
-  for(let i=0;i<data.length;i+=4){
-    const c=zones[Math.floor((i/4%120)/40)];
-    for(let j=0;j<3;j++)c[j]+=data[i+j]/960;
-  }
-  return zones;
-}
-const errors={
- R:'Pjesa u ndërpre disa herë nga lëvizja, drita ose humbja e fytyrës. Kontrollo pozicionin para se të provosh sërish.',
- A:'Pamje të pamjaftueshme. Mbyll aplikacionet e tjera dhe provo përsëri.',
- D:'Sinjal i dobët në disa zona. Kontrollo që kornizat të jenë mbi lëkurë.',
- E:'Zonat e fytyrës dhanë ritme të ndryshme.',
- F:'Tri pjesët e provës nuk dhanë një ritëm të qëndrueshëm.',
- G:'Kontrollo lejen e kamerës në Safari.',
- M:'Modeli i fytyrës nuk u ngarkua. Kontrollo internetin dhe provo përsëri.',
- T:'Matja nuk përfundoi brenda kohës së provës.'
-};
-function finish(value,parts=[]){
-  adjust.hidden=true;go.disabled=true;go.onclick=null;active=false;session++;cancelAnimationFrame(frame);clearTimeout(timeout);
-  if(stream)stream.getTracks().forEach(t=>t.stop());
-  stream=null;video.srcObject=null;stage.hidden=bar.hidden=true;
-  btn.textContent='Provo përsëri';intro.hidden=false;
-  const ok=Number.isFinite(value);
-  status.textContent=ok?'Vlerësim eksperimental':errors[value]?'Pa rezultat · '+value:'Prova u ndal';
-  result.hidden=!value;
-  title.textContent=ok?'≈ '+value+' BPM':errors[value]||'';
-  if(!ok)title.style.fontSize='17px';else title.style.fontSize='';
-  note.textContent=parts.length?'Pjesët e provës • '+parts.map(v=>Number.isFinite(v)?'✓':v).join('   '):'';
-  if(!value)graph.hidden=true;
-}
-async function start(){
-  const id=++session;active=true;intro.hidden=true;
-  btn.textContent='Mbyll';result.hidden=graph.hidden=true;
-  status.textContent='Po ngarkohet modeli i fytyrës…';
-  timeout=setTimeout(()=>finish('M'),40000);
-  try{
-    if(!detector){
-      const model=await load();
-      if(id!==session){model.close();return;}
-      detector=model;
+    const mid = med(signal);
+
+    const limit = 6*med(
+        signal.map(x => Math.abs(x-mid))
+    );
+
+    if(!(limit>0.00004)) return null;
+
+    const s = signal.map((v,i) =>
+
+        Math.max(
+            -limit,
+            Math.min(limit,v-mid)
+        ) *
+
+        Math.sin(
+            Math.PI*i/(signal.length-1)
+        )**2
+    );
+
+    const energy = avg(
+        s.map(x => x*x)
+    );
+
+    const spectrum=[];
+
+    for(let bpm=40;bpm<=190;bpm++){
+
+        let a=0;
+        let b=0;
+
+        rows.forEach((p,i) => {
+
+            const phi = Math.PI*bpm*p.t/30;
+
+            a += s[i]*Math.cos(phi);
+
+            b += s[i]*Math.sin(phi);
+        });
+
+        spectrum.push(
+            2*(a*a+b*b) /
+            (energy*s.length*s.length)
+        );
     }
-  }catch(e){console.error(e);if(id===session)finish('M');return;}
-  clearTimeout(timeout);status.textContent='Po hapet kamera…';
-  try{
-    const cam=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:640},frameRate:{ideal:30}},audio:false});
-    if(id!==session){cam.getTracks().forEach(t=>t.stop());return;}
-    stream=cam;stage.hidden=false;video.srcObject=cam;
-    marks.forEach(m=>m.hidden=true);
-    timeout=setTimeout(()=>finish('T'),150000);
-    await video.play();
-  }catch(e){if(id===session)finish('G');return;}
-  if(id!==session)return;
-  adjust.hidden=false;bar.hidden=true;bar.value=0;
-  let measuring=false,canStart=false,lastFace=null,restarts=0;
-  function show(face){
-    face.rects.forEach(([x,y,a,b],i)=>{
-      const w=video.videoWidth,h=video.videoHeight;
-      marks[i].hidden=false;
-      Object.assign(marks[i].style,{left:100*(w-x-a)/w+'%',top:100*y/h+'%',width:100*a/w+'%',height:100*b/h+'%'});
-    });
-  }
-  height.oninput=()=>{canStart=false;go.disabled=true;lastCheck=-1000;};
-  go.onclick=()=>{
-    if(!canStart||!lastFace||id!==session)return;
-    measuring=true;adjust.hidden=true;bar.hidden=false;
-    anchor=lastFace;ready=performance.now()+2000;lastCheck=-1000;
-    clearTimeout(timeout);timeout=setTimeout(()=>finish('T',parts),95000);
-    btn.textContent='Ndalo';
-  };
-  let anchor=null,lastCheck=-1000,lastFrame=-1,ready=0,rows=[],parts=[],prev=-1;
-  let light=0;
-  function reset(text){
-    if(rows.length)restarts++;
-    if(restarts>=3){finish('R',parts);return;}
-    anchor=null;ready=0;rows=[];light=0;bar.value=parts.length*10;
-    marks.forEach(m=>m.hidden=true);
-    graph.hidden=true;status.textContent=text;
-  }
-  function tick(){
-    if(id!==session)return;
-    frame=requestAnimationFrame(tick);
-    const now=performance.now(),w=video.videoWidth,h=video.videoHeight;
-    if(!w||!h||video.readyState<2||video.currentTime===lastFrame||now-prev<26)return;
-    prev=now;lastFrame=video.currentTime;
-    try{
-      if(!measuring){
-        if(now-lastCheck<130)return;
-        lastCheck=now;
-        const face=locate(w,h,now);
-        canStart=false;go.disabled=true;
-        if(typeof face==='string'){
-          lastFace=null;reset(face);return;
-        }
-        show(face);lastFace=face;
-        const levels=sample(face.rects).map(p=>p[1]);
-        if(med(levels)<22||med(levels)>240){
-          status.textContent=med(levels)<22?'Duhet më shumë dritë':'Shmang dritën e fortë';return;
-        }
-        status.textContent='Korniza e sipërme duhet të jetë mbi vetulla, poshtë flokëve.';
-        canStart=true;go.disabled=false;return;
-      }
-      if(!anchor||now-lastCheck>220){
-        lastCheck=now;
-        const face=locate(w,h,now);
-        if(typeof face==='string'){reset(face);return;}
-        if(now<ready){anchor=face;show(face);}else if(anchor&&(Math.hypot(anchor.x-face.x,anchor.y-face.y)>anchor.d*.12||
-          Math.abs(anchor.d-face.d)>anchor.d*.15)){
-          reset('Lëvizje • po rifillon kjo pjesë');return;
-        }
-        // Mbaj të njëjtat pikselë brenda pjesës për të shmangur dridhjet e kornizave.
-        if(!anchor){
-          anchor=face;ready=now+1200;
-          anchor.rects.forEach(([x,y,a,b],i)=>{
-            marks[i].hidden=false;
-            Object.assign(marks[i].style,{left:100*(w-x-a)/w+'%',top:100*y/h+'%',width:100*a/w+'%',height:100*b/h+'%'});
-          });
-        }
-      }
-      const rgb=sample(anchor.rects),g=med(rgb.map(p=>p[1]));
-      if(g<22||g>240){reset(g<22?'Duhet pak më shumë dritë':'Shmang dritën e fortë');return;}
-      if(now<ready){status.textContent='Qëndro pa lëvizur…';light=g;return;}
-      if(light&&Math.abs(g-light)>light*.18){reset('Drita ndryshoi • po rifillon kjo pjesë');return;}
-      light=light||g;
-      const t=now/1000;
-      rows.push({t,rgb});
-      const elapsed=t-rows[0].t;
-      bar.value=10*parts.length+elapsed;
-      status.textContent='Pjesa '+(parts.length+1)+'/3 · edhe '+Math.max(0,Math.ceil(10-elapsed))+' s';
-      if(rows.length%4===0){
-        graph.hidden=false;
-        const a=rows.slice(-120).map(p=>avg(p.rgb.map(([r,g,b])=>g/(r+b+1))));
-        const m=avg(a),scale=Math.max(.001,...a.map(v=>Math.abs(v-m)));
-        pen.clearRect(0,0,600,110);pen.beginPath();pen.strokeStyle='#00e5c3';pen.lineWidth=3;
-        a.forEach((v,i)=>pen.lineTo(i*5,55-(v-m)*49/scale));pen.stroke();
-        pen.fillStyle='#bad6ee';pen.font='15px Arial';pen.fillText('Ndryshimi i ngjyrës',10,17);
-      }
-      if(elapsed>=10){
-        parts.push(segment(rows));
-        if(parts.length===3){finish(combine(parts),parts);note.textContent+=' · Rifillime '+restarts;return;}
-        rows=[];reset('Pjesa u regjistrua • qëndro në pozicion');
-      }
-    }catch(e){console.error(e);finish('M');}
-  }
-  tick();
+
+    const max = Math.max(...spectrum);
+
+    const i = spectrum.indexOf(max);
+
+    const next = Math.max(
+
+        ...spectrum.filter(
+            (_,j) => Math.abs(i-j)>10
+        )
+    );
+
+    if(
+        max<0.10 ||
+        max<med(spectrum)*8 ||
+        max<next*1.35 ||
+        i<5 ||
+        i>140
+    ) return null;
+
+    return i+40;
 }
-btn.onclick=()=>active?finish():start();
-const close=()=>{if(active)finish();};
-window.addEventListener('pagehide',close);
-document.addEventListener('visibilitychange',()=>{if(document.hidden)close();});
+
+// NORMALIZIMI I NDRIÇIMIT
+
+function segment(rows){
+
+    if(
+        rows.length<154 ||
+        rows.at(-1).t-rows[0].t<13.5 ||
+        rows.some(
+            (p,i) => i &&
+            p.t-rows[i-1].t>0.3
+        )
+    ) return "A";
+
+    const raw=rows;
+
+    rows=raw.map(p => ({
+
+        t:p.t,
+
+        rgb:p.rgb.map(c => {
+
+            const level=avg(c);
+
+            return c.map(
+                v => v*100/Math.max(level,1)
+            );
+        })
+    }));
+
+    const peaks=[0,1,2]
+
+        .map(k => peak(rows,pos(rows,k)))
+
+        .filter(Boolean);
+
+    if(peaks.length<2) return "D";
+
+    peaks.sort((x,y) => x-y);
+
+    let group=peaks;
+
+    if(peaks.at(-1)-peaks[0]>5){
+
+        if(peaks.length<3) return "E";
+
+        const left=peaks[1]-peaks[0];
+
+        const right=peaks[2]-peaks[1];
+
+        if((left<=5)===(right<=5)) return "E";
+
+        group=left<=5
+            ? peaks.slice(0,2)
+            : peaks.slice(1);
+    }
+
+    if(group.length<2) return "E";
+
+    const rate=Math.round(avg(group));
+
+    // KONTROLLI I DRITËS NË SFOND
+
+    for(const k of [3,4]){
+
+        if(!raw[0].rgb[k]) continue;
+
+        const bg=raw.map(p => avg(p.rgb[k]));
+
+        const backgroundMean=avg(bg);
+
+        if(backgroundMean<12) continue;
+
+        const centered=bg.map(
+            x => x/backgroundMean-1
+        );
+
+        const candidates=[
+            peak(rows,pos(rows,k))
+        ];
+
+        if(rms(centered)>0.003){
+
+            candidates.push(
+                peak(rows,centered)
+            );
+        }
+
+        if(
+            candidates.some(
+                v => v && Math.abs(v-rate)<=4
+            )
+        ) return "L";
+    }
+
+    return rate;
+}
+
+// KOMBINIMI I TRI PJESËVE
+
+function combine(parts){
+
+    if(parts.includes("L")) return "L";
+
+    const a=parts.filter(Number.isFinite);
+
+    if(a.length<2){
+
+        return parts.find(
+            x => typeof x==="string"
+        );
+    }
+
+    if(
+        Math.max(...a)-Math.min(...a)>7
+    ) return "F";
+
+    return Math.round(avg(a));
+}
+
+// ELEMENTET E APLIKACIONIT
+
+const $ = id => document.getElementById(id);
+
+const btn=$("startBtn");
+const video=$("video");
+const graph=$("graph");
+const result=$("result");
+const intro=$("intro");
+
+const title=result.querySelector("h2");
+const note=result.querySelector("p");
+
+const fill=$("fill");
+const meter=$("meter");
+const adjust=$("adjust");
+const go=$("go");
+const height=$("height");
+const stage=$("stage");
+const status=$("fpStatus");
+const bar=$("bar");
+
+video.muted=true;
+video.playsInline=true;
+
+const marks=[0,1,2].map(() =>
+
+    stage.appendChild(
+        document.createElement("i")
+    )
+);
+
+graph.width=600;
+graph.height=110;
+
+const pen=graph.getContext("2d");
+
+const small=document.createElement("canvas");
+
+small.width=320;
+small.height=40;
+
+const ctx=small.getContext("2d",{
+    willReadFrequently:true
+});
+
+let detector;
+let stream;
+let session=0;
+let active=false;
+let frame;
+let timeout;
+
+// DRITA E EKRANIT
+
+function lamp(){
+
+    document.body.classList.toggle(
+        "fill",
+        fill.checked && active
+    );
+}
+
+fill.onchange=lamp;
+
+// ZBULIMI AUTOMATIK I FYTYRËS
+
+async function load(){
+
+    const url=
+        "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14";
+
+    const {
+        FaceDetector,
+        FilesetResolver
+    } = await import(url+"/vision_bundle.mjs");
+
+    const files =
+        await FilesetResolver.forVisionTasks(
+            url+"/wasm"
+        );
+
+    return FaceDetector.createFromOptions(
+
+        files,
+
+        {
+
+            baseOptions: {
+
+                modelAssetPath:
+                "https://storage.googleapis.com/mediapipe-models/face_detector/blaze_face_short_range/float16/1/blaze_face_short_range.tflite"
+            },
+
+            runningMode:"VIDEO",
+
+            minDetectionConfidence:0.68
+        }
+    );
+}
+
+// POZICIONIMI I KORNIZAVE
+
+function locate(w,h,now){
+
+    const faces =
+        detector.detectForVideo(
+            video,
+            now
+        ).detections;
+
+    if(faces.length!==1){
+
+        return faces.length
+            ? "Vetëm një fytyrë në ekran"
+            : "Shiko drejt kamerës";
+    }
+
+    const eyes=faces[0].keypoints
+
+        .slice(0,2)
+
+        .sort((a,b) => a.x-b.x);
+
+    const x=(eyes[0].x+eyes[1].x)*w/2;
+
+    const y=(eyes[0].y+eyes[1].y)*h/2;
+
+    const d=(eyes[1].x-eyes[0].x)*w;
+
+    if(d<Math.min(w,h)*0.15){
+
+        return "Afrohu pak";
+    }
+
+    if(
+        Math.abs(eyes[0].y-eyes[1].y)*h>d*0.15
+    ){
+
+        return "Mbaje kokën drejt";
+    }
+
+    const rects=[
+
+        [0,-height.value/100,0.85,0.28],
+
+        [-0.62,0.45,0.43,0.34],
+
+        [0.62,0.45,0.43,0.34]
+
+    ].map(([a,b,c,e]) => [
+
+        x+(a-c/2)*d,
+
+        y+(b-e/2)*d,
+
+        c*d,
+
+        e*d
+    ]);
+
+    if(
+        rects.some(([a,b,c,e]) =>
+
+            a<0 ||
+            b<0 ||
+            a+c>w ||
+            b+e>h
+        )
+    ){
+
+        return "Vendose fytyrën në qendër";
+    }
+
+    return {x,y,d,rects};
+}
+
+// ANALIZA E FYTYRËS DHE SFONDIT
+
+function sample(rects){
+
+    const w=video.videoWidth;
+
+    const h=video.videoHeight;
+
+    const patches=rects.concat([
+
+        [w*0.01,h*0.12,w*0.08,h*0.11],
+
+        [w*0.91,h*0.12,w*0.08,h*0.11]
+    ]);
+
+    patches.forEach((r,i) =>
+
+        ctx.drawImage(
+
+            video,
+
+            ...r,
+
+            64*i,
+
+            0,
+
+            64,
+
+            40
+        )
+    );
+
+    const data=ctx.getImageData(
+        0,0,320,40
+    ).data;
+
+    const zones=patches.map(
+        () => [0,0,0]
+    );
+
+    for(let i=0;i<data.length;i+=4){
+
+        const c=zones[
+
+            Math.floor((i/4%320)/64)
+
+        ];
+
+        for(let j=0;j<3;j++){
+
+            c[j]+=data[i+j]/2560;
+        }
+    }
+
+    return zones;
+}
+
+// MESAZHET E GABIMEVE
+
+const errors={
+
+    L:"I njëjti ritëm shfaqet edhe në sfond. Provo me një burim tjetër drite dhe sfond të palëvizshëm.",
+
+    R:"Pjesa u ndërpre disa herë nga lëvizja, drita ose humbja e fytyrës.",
+
+    A:"Pamje të pamjaftueshme. Mbyll aplikacionet e tjera dhe provo përsëri.",
+
+    D:"Sinjal i dobët në disa zona. Kontrollo që kornizat të jenë mbi lëkurë.",
+
+    E:"Zonat e fytyrës dhanë ritme të ndryshme.",
+
+    F:"Tri pjesët e provës nuk dhanë një ritëm të qëndrueshëm.",
+
+    G:"Kontrollo lejen e kamerës në Safari.",
+
+    M:"Modeli i fytyrës nuk u ngarkua. Kontrollo internetin dhe provo përsëri.",
+
+    T:"Matja nuk përfundoi brenda kohës së provës."
+};
+
+// PËRFUNDIMI I MATJES
+
+function finish(value,parts=[]){
+
+    adjust.hidden=true;
+
+    go.disabled=true;
+
+    go.onclick=null;
+
+    active=false;
+
+    fill.disabled=false;
+
+    lamp();
+
+    meter.hidden=true;
+
+    session++;
+
+    cancelAnimationFrame(frame);
+
+    clearTimeout(timeout);
+
+    if(stream){
+
+        stream.getTracks().forEach(
+            t => t.stop()
+        );
+    }
+
+    stream=null;
+
+    video.srcObject=null;
+
+    stage.hidden=true;
+
+    bar.hidden=true;
+
+    btn.textContent="Provo përsëri";
+
+    intro.hidden=false;
+
+    const ok=Number.isFinite(value);
+
+    status.textContent=ok
+
+        ? "Vlerësim eksperimental"
+
+        : errors[value]
+
+        ? "Pa rezultat · "+value
+
+        : "Prova u ndal";
+
+    result.hidden=!value;
+
+    title.textContent=ok
+
+        ? "≈ "+value+" BPM"
+
+        : errors[value] || "";
+
+    title.style.fontSize=ok
+        ? "28px"
+        : "17px";
+
+    note.textContent=parts.length
+
+        ? "Pjesët e provës • "+
+
+            parts.map(v =>
+
+                Number.isFinite(v)
+
+                ? (ok ? v : "✓")
+
+                : v
+
+            ).join("   ")
+
+        : "";
+
+    if(!value) graph.hidden=true;
+}
+
+// HAPJA E KAMERËS
+
+async function start(){
+
+    const id=++session;
+
+    active=true;
+
+    intro.hidden=true;
+
+    fill.disabled=false;
+
+    lamp();
+
+    meter.hidden=true;
+
+    meter.textContent="";
+
+    btn.textContent="Mbyll";
+
+    result.hidden=true;
+
+    graph.hidden=true;
+
+    status.textContent=
+        "Po ngarkohet modeli i fytyrës…";
+
+    timeout=setTimeout(
+        () => finish("M"),
+        40000
+    );
+
+    try{
+
+        if(!detector){
+
+            const model=await load();
+
+            if(id!==session){
+
+                model.close();
+
+                return;
+            }
+
+            detector=model;
+        }
+
+    } catch(e){
+
+        console.error(e);
+
+        if(id===session) finish("M");
+
+        return;
+    }
+
+    clearTimeout(timeout);
+
+    status.textContent="Po hapet kamera…";
+
+    try{
+
+        const cam =
+            await navigator.mediaDevices.getUserMedia({
+
+                video:{
+
+                    facingMode:"user",
+
+                    width:{
+                        ideal:640
+                    },
+
+                    frameRate:{
+                        ideal:30
+                    }
+                },
+
+                audio:false
+            });
+
+        if(id!==session){
+
+            cam.getTracks().forEach(
+                t => t.stop()
+            );
+
+            return;
+        }
+
+        stream=cam;
+
+        stage.hidden=false;
+
+        video.srcObject=cam;
+
+        marks.forEach(
+            m => m.hidden=true
+        );
+
+        timeout=setTimeout(
+            () => finish("T"),
+            150000
+        );
+
+        await video.play();
+
+    } catch(e){
+
+        if(id===session) finish("G");
+
+        return;
+    }
+
+    if(id!==session) return;
+
+    adjust.hidden=false;
+
+    bar.hidden=true;
+
+    bar.value=0;
+
+    let measuring=false;
+
+    let canStart=false;
+
+    let lastFace=null;
+
+    let restarts=0;
+
+    let anchor=null;
+
+    let lastCheck=-1000;
+
+    let lastFrame=-1;
+
+    let ready=0;
+
+    let rows=[];
+
+    let parts=[];
+
+    let prev=-1;
+
+    let light=0;
+
+    // SHFAQJA E KORNIZAVE
+
+    function show(face){
+
+        face.rects.forEach(
+
+            ([x,y,a,b],i) => {
+
+                const w=video.videoWidth;
+
+                const h=video.videoHeight;
+
+                marks[i].hidden=false;
+
+                Object.assign(
+
+                    marks[i].style,
+
+                    {
+
+                        left:100*(w-x-a)/w+"%",
+
+                        top:100*y/h+"%",
+
+                        width:100*a/w+"%",
+
+                        height:100*b/h+"%"
+                    }
+                );
+            }
+        );
+    }
+
+    height.oninput=() => {
+
+        canStart=false;
+
+        go.disabled=true;
+
+        lastCheck=-1000;
+    };
+
+    // NISJA E MATJES
+
+    go.onclick=() => {
+
+        if(
+            !canStart ||
+            !lastFace ||
+            id!==session
+        ) return;
+
+        measuring=true;
+
+        fill.disabled=true;
+
+        adjust.hidden=true;
+
+        bar.hidden=false;
+
+        anchor=lastFace;
+
+        ready=performance.now()+2000;
+
+        lastCheck=-1000;
+
+        clearTimeout(timeout);
+
+        timeout=setTimeout(
+
+            () => finish("T",parts),
+
+            95000
+        );
+
+        btn.textContent="Ndalo";
+    };
+
+    // RIFILLIMI I PJESËS
+
+    function reset(text){
+
+        if(rows.length) restarts++;
+
+        if(restarts>=3){
+
+            finish("R",parts);
+
+            return;
+        }
+
+        anchor=null;
+
+        ready=0;
+
+        rows=[];
+
+        light=0;
+
+        bar.value=parts.length*14;
+
+        marks.forEach(
+            m => m.hidden=true
+        );
+
+        graph.hidden=true;
+
+        status.textContent=text;
+    }
+
+    // ANALIZA NË KOHË REALE
+
+    function tick(){
+
+        if(id!==session) return;
+
+        frame=requestAnimationFrame(tick);
+
+        const now=performance.now();
+
+        const w=video.videoWidth;
+
+        const h=video.videoHeight;
+
+        if(
+            !w ||
+            !h ||
+            video.readyState<2 ||
+            video.currentTime===lastFrame ||
+            now-prev<14
+        ) return;
+
+        prev=now;
+
+        lastFrame=video.currentTime;
+
+        try{
+
+            if(!measuring){
+
+                if(now-lastCheck<130) return;
+
+                lastCheck=now;
+
+                const face=locate(w,h,now);
+
+                canStart=false;
+
+                go.disabled=true;
+
+                if(typeof face==="string"){
+
+                    lastFace=null;
+
+                    reset(face);
+
+                    return;
+                }
+
+                show(face);
+
+                lastFace=face;
+
+                const levels=sample(face.rects)
+
+                    .slice(0,3)
+
+                    .map(p => p[1]);
+
+                meter.hidden=false;
+
+                meter.textContent=
+
+                    med(levels)<48
+
+                    ? "Dritë e ulët · ndriço fytyrën përballë"
+
+                    : med(levels)>220
+
+                    ? "Dritë e fortë · largoje llambën"
+
+                    : "Drita është brenda kufijve të provës";
+
+                if(
+                    med(levels)<22 ||
+                    med(levels)>240
+                ){
+
+                    status.textContent=
+
+                        med(levels)<22
+
+                        ? "Duhet më shumë dritë"
+
+                        : "Shmang dritën e fortë";
+
+                    return;
+                }
+
+                status.textContent=
+                    "Korniza e sipërme duhet të jetë mbi vetulla, poshtë flokëve.";
+
+                canStart=true;
+
+                go.disabled=false;
+
+                return;
+            }
+
+            // KONTROLLI I LËVIZJES
+
+            if(
+                !anchor ||
+                now-lastCheck>220
+            ){
+
+                lastCheck=now;
+
+                const face=locate(w,h,now);
+
+                if(typeof face==="string"){
+
+                    reset(face);
+
+                    return;
+                }
+
+                if(now<ready){
+
+                    anchor=face;
+
+                    show(face);
+
+                } else if(
+
+                    anchor && (
+
+                        Math.hypot(
+                            anchor.x-face.x,
+                            anchor.y-face.y
+                        )>anchor.d*0.12 ||
+
+                        Math.abs(
+                            anchor.d-face.d
+                        )>anchor.d*0.15
+                    )
+                ){
+
+                    reset(
+                        "Lëvizje • po rifillon kjo pjesë"
+                    );
+
+                    return;
+                }
+
+                if(!anchor){
+
+                    anchor=face;
+
+                    ready=now+1200;
+
+                    show(face);
+                }
+            }
+
+            // KONTROLLI I NDRIÇIMIT
+
+            const rgb=sample(anchor.rects);
+
+            const g=med(
+
+                rgb.slice(0,3).map(p => p[1])
+            );
+
+            if(g<22 || g>240){
+
+                reset(
+
+                    g<22
+
+                    ? "Duhet pak më shumë dritë"
+
+                    : "Shmang dritën e fortë"
+                );
+
+                return;
+            }
+
+            if(now<ready){
+
+                status.textContent=
+                    "Qëndro pa lëvizur…";
+
+                light=g;
+
+                return;
+            }
+
+            if(
+
+                light &&
+
+                Math.abs(g-light)>light*0.18
+            ){
+
+                reset(
+                    "Drita ndryshoi • po rifillon kjo pjesë"
+                );
+
+                return;
+            }
+
+            light=light
+
+                ? light*0.97+g*0.03
+
+                : g;
+
+            meter.textContent=
+
+                g<48
+
+                ? "Ndriçim i ulët"
+
+                : g>220
+
+                ? "Ndriçim i fortë"
+
+                : "Mbaje ndriçimin të njëtrajtshëm";
+
+            const t=video.currentTime;
+
+            if(
+                rows.length &&
+                t<=rows.at(-1).t
+            ) return;
+
+            rows.push({t,rgb});
+
+            const elapsed=t-rows[0].t;
+
+            bar.value=14*parts.length+elapsed;
+
+            status.textContent=
+
+                "Pjesa "+
+
+                (parts.length+1)+
+
+                "/3 · edhe "+
+
+                Math.max(
+                    0,
+                    Math.ceil(14-elapsed)
+                )+
+
+                " s";
+
+            // GRAFIKU
+
+            if(rows.length%4===0){
+
+                graph.hidden=false;
+
+                const a=rows.slice(-120)
+
+                    .map(p =>
+
+                        avg(
+
+                            p.rgb.slice(0,3)
+
+                            .map(([r,g,b]) =>
+
+                                g/(r+b+1)
+                            )
+                        )
+                    );
+
+                const m=avg(a);
+
+                const scale=Math.max(
+
+                    0.001,
+
+                    ...a.map(
+                        v => Math.abs(v-m)
+                    )
+                );
+
+                pen.clearRect(0,0,600,110);
+
+                pen.beginPath();
+
+                pen.strokeStyle=fill.checked
+
+                    ? "#007665"
+
+                    : "#00e5c3";
+
+                pen.lineWidth=3;
+
+                a.forEach((v,i) =>
+
+                    pen.lineTo(
+
+                        i*5,
+
+                        55-(v-m)*49/scale
+                    )
+                );
+
+                pen.stroke();
+
+                pen.fillStyle=fill.checked
+
+                    ? "#123444"
+
+                    : "#bad6ee";
+
+                pen.font="15px Arial";
+
+                pen.fillText(
+                    "Ndryshimi i ngjyrës",
+                    10,
+                    17
+                );
+            }
+
+            // PËRFUNDIMI I TRI PJESËVE
+
+            if(elapsed>=14){
+
+                parts.push(segment(rows));
+
+                if(parts.length===3){
+
+                    finish(
+                        combine(parts),
+                        parts
+                    );
+
+                    note.textContent+=
+                        " · Rifillime "+restarts;
+
+                    return;
+                }
+
+                rows=[];
+
+                reset(
+                    "Pjesa u regjistrua • qëndro në pozicion"
+                );
+            }
+
+        } catch(e){
+
+            console.error(e);
+
+            finish("M");
+        }
+    }
+
+    tick();
+}
+
+// BUTONI KRYESOR
+
+btn.onclick=() =>
+
+    active ? finish() : start();
+
+// MBYLLJA E KAMERËS
+
+const close=() => {
+
+    if(active) finish();
+};
+
+window.addEventListener(
+    "pagehide",
+    close
+);
+
+document.addEventListener(
+
+    "visibilitychange",
+
+    () => {
+
+        if(document.hidden) close();
+    }
+);
+
 })();
 
-</script></body>
+</script>
+
+</body>
 </html>
