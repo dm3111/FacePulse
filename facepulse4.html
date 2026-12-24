@@ -1511,7 +1511,46 @@ async function start(){
             // PËRFUNDIMI I TRI PJESËVE
 
             if(elapsed>=14){
+if (!parts.length) {
+    document.getElementById("raport")?.remove();
 
+    result.insertAdjacentHTML("beforeend",
+        '<div id="raport" style="line-height:1.7;font-size:14px;margin-top:12px;color:white">Sinjali sipas zonave<br>Balli · Majtas · Djathtas</div>');
+}
+
+const prova = rows.map(p => ({
+    t: p.t,
+    rgb: p.rgb.map(c =>
+        c.map(v => 100*v/Math.max(1,avg(c)))
+    )
+}));
+
+const zona = [0,2,1].map(k => {
+
+    const s = pos(prova,k);
+
+    const g = avg(rows.map(p => p.rgb[k][1]));
+
+    if (g < 48) return "Errët";
+
+    if (g > 220) return "Dritë e fortë";
+
+    if (peak(prova,s)) return "✓";
+
+    const m = med(s);
+
+    return 6*med(s.map(v => Math.abs(v-m))) <= 0.00004
+        ? "Pa ndryshim"
+        : "I paqartë";
+});
+
+const fps = Math.round((rows.length-1)/elapsed);
+
+document.getElementById("raport").insertAdjacentHTML(
+    "beforeend",
+    "<br>"+(parts.length+1)+". "+
+    zona.join(" · ")+" ("+fps+" fps)"
+);
                 parts.push(segment(rows));
 
                 if(parts.length===3){
