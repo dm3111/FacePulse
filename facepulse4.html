@@ -1191,397 +1191,526 @@ async function start(){
 
     // ANALIZA NË KOHË REALE
 
-    function tick(){
+   const begin = go.onclick;
 
-        if(id!==session) return;
+go.onclick = () => {
+    begin();
 
-        frame=requestAnimationFrame(tick);
+    if(measuring){
+        ready = performance.now() + 5000;
+    }
+};
 
-        const now=performance.now();
+const report = [];
 
-        const w=video.videoWidth;
+document.getElementById("raport")?.remove();
 
-        const h=video.videoHeight;
+let quality = "";
+let checked = 0;
 
-        if(
-            !w ||
-            !h ||
-            video.readyState<2 ||
-            video.currentTime===lastFrame ||
-            now-prev<14
-        ) return;
+const nativeFrames =
+    typeof video.requestVideoFrameCallback === "function";
 
-        prev=now;
+// FILTRIMI I SINJALIT
 
-        lastFrame=video.currentTime;
+function clean(data){
 
-        try{
+    return data.map((p,i) => {
 
-            if(!measuring){
+        if(!i || i === data.length-1){
+            return p;
+        }
 
-                if(now-lastCheck<130) return;
+        const a = data[i-1];
+        const b = data[i+1];
 
-                lastCheck=now;
+        if(b.t-a.t > 0.14){
+            return p;
+        }
 
-                const face=locate(w,h,now);
+        return {
 
-                canStart=false;
+            t:p.t,
 
-                go.disabled=true;
+            rgb:p.rgb.map((c,k) =>
 
-                if(typeof face==="string"){
+                c.map((v,j) =>
 
-                    lastFace=null;
+                    (
+                        a.rgb[k][j] +
+                        2*v +
+                        b.rgb[k][j]
+                    ) / 4
+                )
+            )
+        };
+    });
+}
 
-                    reset(face);
+// KONTROLLI I CILËSISË
 
-                    return;
-                }
+function zones(data){
 
-                show(face);
+    const norm = data.map(p => ({
 
-                lastFace=face;
+        t:p.t,
 
-                const levels=sample(face.rects)
+        rgb:p.rgb.map(c =>
 
-                    .slice(0,3)
+            c.map(v =>
+                100*v/Math.max(1,avg(c))
+            )
+        )
+    }));
 
-                    .map(p => p[1]);
+    return [0,2,1].map(k => {
 
-                meter.hidden=false;
+        const g = avg(
+            data.map(p => p.rgb[k][1])
+        );
 
-                meter.textContent=
+        if(g < 22){
+            return "Errët";
+        }
 
-                    med(levels)<48
+        if(g > 240){
+            return "Ndriçim i fortë";
+        }
 
-                    ? "Dritë e ulët · ndriço fytyrën përballë"
+        return peak(norm,pos(norm,k))
+            ? "✓"
+            : "?";
+    });
+}
 
-                    : med(levels)>220
+// ANALIZA E PAMJEVE TË KAMERËS
 
-                    ? "Dritë e fortë · largoje llambën"
+function tick(now,meta){
 
-                    : "Drita është brenda kufijve të provës";
+    if(id !== session) return;
 
-                if(
-                    med(levels)<22 ||
-                    med(levels)>240
-                ){
+    if(nativeFrames){
 
-                    status.textContent=
+        video.requestVideoFrameCallback(tick);
 
-                        med(levels)<22
+    } else {
 
-                        ? "Duhet më shumë dritë"
+        frame = requestAnimationFrame(tick);
+    }
 
-                        : "Shmang dritën e fortë";
+    const t = meta?.mediaTime ?? video.currentTime;
 
-                    return;
-                }
+    const w = video.videoWidth;
+    const h = video.videoHeight;
 
-                status.textContent=
-                    "Korniza e sipërme duhet të jetë mbi vetulla, poshtë flokëve.";
+    if(
+        !w ||
+        !h ||
+        video.readyState < 2 ||
+        t <= lastFrame
+    ) return;
 
-                canStart=true;
+    if(!nativeFrames && now-prev < 30){
+        return;
+    }
 
-                go.disabled=false;
+    prev = now;
+    lastFrame = t;
+
+    try{
+
+        if(!measuring){
+
+            if(now-lastCheck < 130) return;
+
+            lastCheck = now;
+
+            const face = locate(w,h,now);
+
+            canStart = false;
+            go.disabled = true;
+
+            if(typeof face === "string"){
+
+                meter.hidden = true;
+
+                reset(face);
 
                 return;
             }
 
-            // KONTROLLI I LËVIZJES
+            show(face);
 
-            if(
-                !anchor ||
-                now-lastCheck>220
-            ){
+            lastFace = face;
 
-                lastCheck=now;
+            const g = med(
 
-                const face=locate(w,h,now);
+                sample(face.rects)
 
-                if(typeof face==="string"){
+                .slice(0,3)
 
-                    reset(face);
+                .map(c => c[1])
+            );
 
-                    return;
-                }
+            meter.hidden = false;
 
-                if(now<ready){
+            meter.textContent =
 
-                    anchor=face;
+                g < 48
 
-                    show(face);
+                ? "Dritë e ulët"
 
-                } else if(
+                : g > 220
 
-                    anchor && (
+                ? "Dritë e fortë"
 
-                        Math.hypot(
-                            anchor.x-face.x,
-                            anchor.y-face.y
-                        )>anchor.d*0.12 ||
+                : "Dritë e përshtatshme për provën";
 
-                        Math.abs(
-                            anchor.d-face.d
-                        )>anchor.d*0.15
-                    )
-                ){
+            status.textContent =
+                "Rregullo kornizën mbi vetulla. Pastaj prit 5 sekonda pas nisjes.";
 
-                    reset(
-                        "Lëvizje • po rifillon kjo pjesë"
-                    );
+            canStart = g >= 22 && g <= 240;
 
-                    return;
-                }
+            go.disabled = !canStart;
+
+            return;
+        }
+
+        // KONTROLLI I LËVIZJES
+
+        if(!anchor || now-lastCheck > 220){
+
+            lastCheck = now;
+
+            const face = locate(w,h,now);
+
+            if(typeof face === "string"){
+
+                reset(face);
+
+                return;
+            }
+
+            if(!anchor || now < ready){
 
                 if(!anchor){
 
-                    anchor=face;
-
-                    ready=now+1200;
-
-                    show(face);
+                    ready = now +
+                        (parts.length ? 1200 : 5000);
                 }
-            }
 
-            // KONTROLLI I NDRIÇIMIT
+                anchor = face;
 
-            const rgb=sample(anchor.rects);
+                show(face);
 
-            const g=med(
+            } else if(
 
-                rgb.slice(0,3).map(p => p[1])
-            );
+                Math.hypot(
+                    anchor.x-face.x,
+                    anchor.y-face.y
+                ) > anchor.d*0.12 ||
 
-            if(g<22 || g>240){
+                Math.abs(
+                    anchor.d-face.d
+                ) > anchor.d*0.15
 
-                reset(
-
-                    g<22
-
-                    ? "Duhet pak më shumë dritë"
-
-                    : "Shmang dritën e fortë"
-                );
-
-                return;
-            }
-
-            if(now<ready){
-
-                status.textContent=
-                    "Qëndro pa lëvizur…";
-
-                light=g;
-
-                return;
-            }
-
-            if(
-
-                light &&
-
-                Math.abs(g-light)>light*0.18
             ){
 
                 reset(
-                    "Drita ndryshoi • po rifillon kjo pjesë"
+                    "Lëvizje · po rifillon kjo pjesë"
                 );
 
                 return;
             }
+        }
 
-            light=light
+        // KONTROLLI I DRITËS
 
-                ? light*0.97+g*0.03
+        const rgb = sample(anchor.rects);
 
-                : g;
+        const g = med(
 
-            meter.textContent=
+            rgb.slice(0,3).map(p => p[1])
+        );
 
-                g<48
+        if(g < 22 || g > 240){
 
-                ? "Ndriçim i ulët"
+            reset(
 
-                : g>220
+                g < 22
 
-                ? "Ndriçim i fortë"
+                ? "Shto dritë"
 
-                : "Mbaje ndriçimin të njëtrajtshëm";
+                : "Shmang dritën e fortë"
+            );
 
-            const t=video.currentTime;
+            return;
+        }
 
-            if(
-                rows.length &&
-                t<=rows.at(-1).t
-            ) return;
+        // STABILIZIMI
 
-            rows.push({t,rgb});
+        if(now < ready){
 
-            const elapsed=t-rows[0].t;
+            status.textContent =
 
-            bar.value=14*parts.length+elapsed;
+                "Stabilizim · " +
 
-            status.textContent=
-
-                "Pjesa "+
-
-                (parts.length+1)+
-
-                "/3 · edhe "+
-
-                Math.max(
-                    0,
-                    Math.ceil(14-elapsed)
-                )+
+                Math.ceil((ready-now)/1000) +
 
                 " s";
 
-            // GRAFIKU
+            meter.textContent =
+                "Qëndro pa lëvizur";
 
-            if(rows.length%4===0){
+            light = g;
 
-                graph.hidden=false;
+            return;
+        }
 
-                const a=rows.slice(-120)
+        if(
 
-                    .map(p =>
+            light &&
 
-                        avg(
+            Math.abs(g-light) > light*0.18
 
-                            p.rgb.slice(0,3)
+        ){
 
-                            .map(([r,g,b]) =>
+            reset(
+                "Drita ndryshoi · po rifillon kjo pjesë"
+            );
 
-                                g/(r+b+1)
-                            )
+            return;
+        }
+
+        light = light
+
+            ? light*0.97 + g*0.03
+
+            : g;
+
+        rows.push({t,rgb});
+
+        const elapsed = t-rows[0].t;
+
+        const n = parts.length;
+
+        bar.value = Math.min(28,n*14)+elapsed;
+
+        status.textContent =
+
+            (
+
+                n < 3
+
+                ? "Pjesa "+(n+1)+"/3"
+
+                : "Riprovë "+(n-2)+"/2"
+
+            ) +
+
+            " · " +
+
+            Math.max(
+                0,
+                Math.ceil(14-elapsed)
+            ) +
+
+            " s";
+
+        // CILËSIA E SINJALIT NË KOHË REALE
+
+        if(elapsed < 7){
+
+            quality = "Po mbledh të dhëna…";
+
+        } else if(now-checked > 1800){
+
+            checked = now;
+
+            const count = zones(clean(rows))
+
+                .filter(x => x === "✓")
+
+                .length;
+
+            quality =
+
+                "Sinjal paraprak në " +
+
+                count +
+
+                " nga 3 zona";
+        }
+
+        meter.textContent = quality;
+
+        // GRAFIKU
+
+        if(rows.length % 4 === 0){
+
+            graph.hidden = false;
+
+            const a = rows.slice(-120)
+
+                .map(p =>
+
+                    avg(
+
+                        p.rgb.slice(0,3)
+
+                        .map(([r,g,b]) =>
+
+                            g/(r+b+1)
                         )
-                    );
-
-                const m=avg(a);
-
-                const scale=Math.max(
-
-                    0.001,
-
-                    ...a.map(
-                        v => Math.abs(v-m)
                     )
                 );
 
-                pen.clearRect(0,0,600,110);
+            const m = avg(a);
 
-                pen.beginPath();
+            const scale = Math.max(
 
-                pen.strokeStyle=fill.checked
+                0.001,
 
-                    ? "#007665"
+                ...a.map(
+                    v => Math.abs(v-m)
+                )
+            );
 
-                    : "#00e5c3";
+            pen.clearRect(0,0,600,110);
 
-                pen.lineWidth=3;
+            pen.beginPath();
 
-                a.forEach((v,i) =>
+            pen.strokeStyle = fill.checked
 
-                    pen.lineTo(
+                ? "#007665"
 
-                        i*5,
+                : "#00e5c3";
 
-                        55-(v-m)*49/scale
-                    )
-                );
+            pen.lineWidth = 3;
 
-                pen.stroke();
+            a.forEach((v,i) =>
 
-                pen.fillStyle=fill.checked
+                pen.lineTo(
 
-                    ? "#123444"
+                    i*5,
 
-                    : "#bad6ee";
+                    55-(v-m)*49/scale
+                )
+            );
 
-                pen.font="15px Arial";
+            pen.stroke();
+        }
 
-                pen.fillText(
-                    "Ndryshimi i ngjyrës",
-                    10,
-                    17
-                );
-            }
+        if(elapsed < 14) return;
 
-            // PËRFUNDIMI I TRI PJESËVE
+        // RAPORTI I MATJES
 
-            if(elapsed>=14){
-if (!parts.length) {
-    document.getElementById("raport")?.remove();
+        const data = clean(rows);
 
-    result.insertAdjacentHTML("beforeend",
-        '<div id="raport" style="line-height:1.7;font-size:14px;margin-top:12px;color:white">Sinjali sipas zonave<br>Balli · Majtas · Djathtas</div>');
+        const fps = Math.round(
+
+            (rows.length-1)/elapsed
+        );
+
+        report.push(
+
+            (n+1)+". "+
+
+            zones(data).join(" · ")+
+
+            " ("+fps+" fps)"
+        );
+
+        parts.push(segment(data));
+
+        const good = parts.filter(
+
+            Number.isFinite
+
+        ).length;
+
+        // RIPROVAT AUTOMATIKE
+
+        if(
+
+            parts.length >= 3 &&
+
+            (
+
+                good >= 2 ||
+
+                parts.includes("L") ||
+
+                parts.length >= 5
+            )
+        ){
+
+            finish(combine(parts),parts);
+
+            const info =
+                document.createElement("div");
+
+            info.id = "raport";
+
+            info.style.cssText =
+
+                "white-space:pre-line;" +
+                "line-height:1.7;" +
+                "margin-top:12px";
+
+            info.textContent = [
+
+                "Balli · Majtas · Djathtas",
+
+                ...report,
+
+                "✓ sinjal i dallueshëm · ? i paqartë",
+
+                "Rifillime "+restarts+
+
+                (
+
+                    nativeFrames
+
+                    ? " · video"
+
+                    : " · kohë e përafërt"
+                )
+
+            ].join("\n");
+
+            result.append(info);
+
+            return;
+        }
+
+        rows = [];
+
+        reset("Qëndro në pozicion");
+
+        bar.value = Math.min(
+
+            28,
+
+            parts.length*14
+        );
+
+    } catch(e){
+
+        console.error(e);
+
+        finish("M");
+    }
 }
 
-const prova = rows.map(p => ({
-    t: p.t,
-    rgb: p.rgb.map(c =>
-        c.map(v => 100*v/Math.max(1,avg(c)))
-    )
-}));
+if(nativeFrames){
 
-const zona = [0,2,1].map(k => {
+    video.requestVideoFrameCallback(tick);
 
-    const s = pos(prova,k);
+} else {
 
-    const g = avg(rows.map(p => p.rgb[k][1]));
-
-    if (g < 48) return "Errët";
-
-    if (g > 220) return "Dritë e fortë";
-
-    if (peak(prova,s)) return "✓";
-
-    const m = med(s);
-
-    return 6*med(s.map(v => Math.abs(v-m))) <= 0.00004
-        ? "Pa ndryshim"
-        : "I paqartë";
-});
-
-const fps = Math.round((rows.length-1)/elapsed);
-
-document.getElementById("raport").insertAdjacentHTML(
-    "beforeend",
-    "<br>"+(parts.length+1)+". "+
-    zona.join(" · ")+" ("+fps+" fps)"
-);
-                parts.push(segment(rows));
-
-                if(parts.length===3){
-
-                    finish(
-                        combine(parts),
-                        parts
-                    );
-
-                    note.textContent+=
-                        " · Rifillime "+restarts;
-
-                    return;
-                }
-
-                rows=[];
-
-                reset(
-                    "Pjesa u regjistrua • qëndro në pozicion"
-                );
-            }
-
-        } catch(e){
-
-            console.error(e);
-
-            finish("M");
-        }
-    }
-
-    tick();
+    frame = requestAnimationFrame(tick);
+}
 }
 
 // BUTONI KRYESOR
