@@ -1318,62 +1318,70 @@ function tick(now,meta){
 
     try{
 
-        if(!measuring){
+       if(!measuring){
+    go.hidden = true;
+    if(now-lastCheck < 130) return;
+    if(now-lastCheck > 1000) ready = 0;
+    lastCheck = now;
 
-            if(now-lastCheck < 130) return;
-
-            lastCheck = now;
-
-            const face = locate(w,h,now);
-
-            canStart = false;
-            go.disabled = true;
-
-            if(typeof face === "string"){
-
-                meter.hidden = true;
-
-                reset(face);
-
-                return;
-            }
-
-            show(face);
-
-            lastFace = face;
-
-            const g = med(
-
-                sample(face.rects)
-
-                .slice(0,3)
-
-                .map(c => c[1])
-            );
-
-            meter.hidden = false;
-
-            meter.textContent =
-
-                g < 48
-
-                ? "Dritë e ulët"
-
-                : g > 220
-
-                ? "Dritë e fortë"
-
-                : "Dritë e përshtatshme për provën";
-
+    clearTimeout(timeout);
+    timeout = setTimeout(() => {
+        if(id === session && !measuring){
+            ready = 0;
             status.textContent =
-                "Rregullo kornizën mbi vetulla. Pastaj prit 5 sekonda pas nisjes.";
-
-            canStart = g >= 22 && g <= 240;
-
-            go.disabled = !canStart;
-
-            return;
+                "Kamera ngeci. Mbylle dhe hape përsëri.";
         }
+    }, 1500);
+
+    const face = locate(w,h,now);
+
+    if(typeof face === "string"){
+        meter.hidden = true;
+        reset(face);
+        return;
+    }
+
+    show(face);
+
+    const g = med(
+        sample(face.rects)
+        .slice(0,3)
+        .map(c => c[1])
+    );
+
+    if(g < 22 || g > 240){
+        meter.hidden = true;
+        reset(
+            g < 22
+            ? "Shto dritë"
+            : "Shmang dritën e fortë"
+        );
+        return;
+    }
+
+    lastFace = face;
+    canStart = true;
+
+    if(!ready) ready = now + 5000;
+
+    const seconds = Math.ceil((ready-now)/1000);
+
+    meter.hidden = false;
+    meter.textContent = "Mbaje fytyrën në qendër";
+
+    if(seconds > 0){
+        status.textContent =
+            "Matja nis për " + seconds + " s";
+        return;
+    }
+
+    go.onclick();
+    ready = 0;
+    light = g;
+
+    status.textContent = "Pjesa 1/3 · 14 s";
+    return;
+}
 
         // KONTROLLI I LËVIZJES
 
