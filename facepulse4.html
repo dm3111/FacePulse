@@ -221,6 +221,32 @@ footer {
 [hidden] {
     display: none !important;
 }
+body{background:radial-gradient(ellipse at top,#163653,#08132c 65%);font-family:system-ui,sans-serif;padding:24px 14px}
+header h1{font-size:35px}header p{font-size:10px;margin-top:3px;letter-spacing:4px}
+main{background:#102140;border-color:#264562;padding:22px;max-width:470px}
+#intro{max-width:340px;margin:auto}#intro svg{width:100%;height:145px;margin-bottom:12px}
+#intro h2{font-size:24px;line-height:1.2;margin-bottom:12px;letter-spacing:-.7px}
+#intro p{font-size:15px;color:#d0dfef}#intro small{display:block;color:#81eadc;font-weight:600;margin:12px 0}
+#lamp{padding:14px 0;border-top:1px solid #294360;margin:14px 0 0}
+button{width:100%;padding:16px;border-radius:15px;margin:6px auto;font:700 16px system-ui}
+button:hover{transform:none}button:focus-visible{outline:3px solid #fac979}
+#legal{line-height:1.55}footer{margin-top:16px}
+#fpStatus:empty{display:none}#fpStatus{font-size:19px;font-variant-numeric:tabular-nums;line-height:1.25}
+#result{padding:18px 10px}#result P{margin:8px 0}#result.ok h2{font-size:36px!important}
+#result summary{cursor:pointer;color:#76efdd;padding:10px;font-weight:600}
+#result details{font-size:14px;line-height:1.6}#result details p{font-size:13px}
+#copyResult{background:#20375c;color:#c9fff9;border:1px solid #395476;font-size:14px;padding:12px}
+#manual{font-size:13px;color:white;width:100%;background:#102140;padding:8px}
+body.busy{padding:6px 12px}.busy header{margin:0}.busy header h1{font-size:24px}
+.busy header p,.busy #lamp,.busy footer,.busy #legal,.busy #go,.busy #tag{display:none}
+.busy main{padding:6px 10px}.busy #meter{padding:3px}
+#stage{width:min(100%,330px,var(--width,330px))}#stage video{height:auto}
+.busy button{padding:11px}.busy #graph{height:48px}.busy #fpStatus{margin:6px 0}
+.fill header h1 span{color:#007968}#bar{height:12px}
+#graph:not([hidden])+small{display:block;color:#adc6de;font-size:11px}
+#graph[hidden]+small{display:none}.fill #graph:not([hidden])+small{color:#215560}
+button{font-family:Arial,sans-serif} #intro h2{font-size:clamp(19px,6.1vw,25px);letter-spacing:-.65px} #intro p{max-width:290px;text-wrap:balance;margin:auto} #intro small{margin:16px auto 0} #intro svg{margin:8px 0 16px} #lamp{margin-top:19px;padding:17px 0} body{padding-top:42px} header{margin-bottom:26px} #legal{margin-top:16px}
+button{font-family:Arial,sans-serif}
 </style>
 </head>
 
@@ -233,18 +259,22 @@ footer {
 
 <main>
 
-    <div id="tag">DRITË E BRENDSHME</div>
-
-    <h2>Zbulo ritmin e zemrës tënde</h2>
-
-    <p id="intro">
-        Mbështete telefonin përballë fytyrës.
-        Matja ka tri pjesë nga 14 sekonda.
-    </p>
-
+<div id="intro">
+<svg viewBox="0 0 320 150" fill="none" aria-hidden="true">
+<defs><radialGradient id="a"><stop stop-color="#10dbc2" stop-opacity=".25"/><stop offset="1" stop-color="#10dbc2" stop-opacity="0"/></radialGradient></defs>
+<ellipse cx="160" cy="75" rx="150" ry="75" fill="url(#a)"/>
+<g stroke="#70bfc7" opacity=".34"><circle cx="160" cy="75" r="72" stroke-dasharray="2 6"/><circle cx="160" cy="75" r="62"/></g>
+<g stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+<path stroke="#bceff8" d="M160 20C121 20 119 51 126 86 Q128 100 149 116 Q160 123 171 116 Q192 100 194 86 C201 51 199 20 160 20ZM138 64q6-4 13 0m18 0q7-4 13 0m-26 21 4 2 4-2m-11 13q7 3 14 0"/>
+<path stroke="#10edd2" d="M13 79h27l6-8 9 21 10-42 9 29h32m108 0h28l6-10 9 22 9-35 9 23h32M104 39V23h16m80 0h16v16m0 71v16h-16m-80 0h-16v-16"/>
+<g stroke="#10edd2" fill="#10edd2" fill-opacity=".26"><rect x="144" y="39" rx="3" width="32" height="12"/><rect x="134" y="74" rx="3" width="14" height="13"/><rect x="172" y="74" rx="3" width="14" height="13"/></g></g></svg>
+<h2>Kur drita zbulon pulsin</h2>
+<p>Zbulo ritmin e zemrës tënde përmes kamerës, pa kontakt fizik.</p>
+<small>3 pjesë nga 14 sekonda · Deri në 2 riprova</small>
+</div>
     <label id="lamp">
         <input type="checkbox" id="fill" checked>
-        Dritë e bardhë nga ekrani
+        Aktivizo ndriçimin shtesë
     </label>
 
     <p id="meter" hidden></p>
@@ -294,28 +324,23 @@ footer {
 
     </div>
 
-    <button id="startBtn">
-        Hap kamerën
-    </button>
-
     <div id="result" hidden>
         <h2>-- BPM</h2>
         <p>Rrahje për minutë</p>
     </div>
 
-    <canvas id="graph" hidden></canvas>
+    <button id="startBtn">
+        Fillo skanimin
+    </button>
 
-    <p id="legal">
-        Prototip shkollor • Jo për përdorim mjekësor.
-        <br>
-        Videoja nuk ruhet.
-        Interneti duhet për modelin e fytyrës.
-    </p>
+    <canvas id="graph" hidden></canvas><small>Ndryshimi i ngjyrës së lëkurës gjatë provës</small>
+
+    <p id="legal">Prototip shkollor</p>
 
 </main>
 
 <footer>
-    FacePulse • Science Festival 2027
+    Festivali i Shkencave 2027
 </footer>
 
 <script>
@@ -837,9 +862,9 @@ const errors={
 
     E:"Zonat e fytyrës dhanë ritme të ndryshme.",
 
-    F:"Tri pjesët e provës nuk dhanë një ritëm të qëndrueshëm.",
+    F:"Pjesët e provës nuk dhanë një ritëm të qëndrueshëm.",
 
-    G:"Kontrollo lejen e kamerës në Safari.",
+    G:"Kontrollo lejen e kamerës në shfletues dhe mbyll aplikacionet që përdorin kamerën.",
 
     M:"Modeli i fytyrës nuk u ngarkua. Kontrollo internetin dhe provo përsëri.",
 
@@ -857,7 +882,7 @@ function finish(value,parts=[]){
     go.onclick=null;
 
     active=false;
-
+    document.body.classList.remove("busy");
     fill.disabled=false;
 
     lamp();
@@ -929,7 +954,36 @@ function finish(value,parts=[]){
 
         : "";
 
-    if(!value) graph.hidden=true;
+    graph.hidden=true;
+    result.classList.toggle("ok",ok);
+    $("legal").textContent=ok?"Vlerësim eksperimental · Jo për përdorim mjekësor":"Prototip shkollor";
+    if(value){
+        intro.hidden=true;
+        const valid = parts.filter(Number.isFinite).length;
+        note.textContent=parts.length ? "Pjesë me sinjal të pranuar: "+valid+" nga "+parts.length : "";
+        const detail=document.createElement("details");
+        detail.innerHTML="<summary>Detajet e matjes</summary>";
+        parts.forEach((v,i)=>{
+            const line=document.createElement("p");
+            line.textContent="Pjesa "+(i+1)+" · "+(Number.isFinite(v) ? (ok?v+" BPM":"Sinjal i pranuar") : errors[v]||"Sinjal i paqartë");
+            detail.append(line);
+        });
+        result.append(detail);
+        const copy=document.createElement("button");
+        copy.id="copyResult";
+        copy.textContent="Kopjo rezultatin për ditarin";
+        result.append(copy);
+        copy.onclick=async()=>{
+            const txt=["FacePulse",status.textContent,title.textContent,note.textContent,Array.from(detail.children).slice(1).map(x=>x.textContent).join("\n")].join("\n");
+            try{await navigator.clipboard.writeText(txt);copy.textContent="U kopjua ✓";}
+            catch(e){
+                let field=$("manual")||document.createElement("textarea");
+                field.id="manual";field.readOnly=true;field.rows=5;field.value=txt;
+                result.append(field);field.focus();field.select();copy.textContent="Zgjidh tekstin dhe kopjoje";
+            }
+        };
+        if(!parts.length)detail.hidden=true;
+    }
 }
 
 // HAPJA E KAMERËS
@@ -939,6 +993,9 @@ async function start(){
     const id=++session;
 
     active=true;
+    document.body.classList.add("busy");
+    $("raport")?.remove(); 
+    result.querySelectorAll("details,button,textarea").forEach(x=>x.remove());
 
     intro.hidden=true;
 
@@ -1039,6 +1096,10 @@ async function start(){
         );
 
         await video.play();
+        function fit(){
+            if(id===session && video.videoHeight)stage.style.setProperty("--width",Math.floor(innerHeight*.46*video.videoWidth/video.videoHeight)+"px");
+        }
+        fit();video.onresize=fit;
 
     } catch(e){
 
@@ -1178,7 +1239,7 @@ async function start(){
 
         light=0;
 
-        bar.value=parts.length*14;
+        bar.value=parts.length<3?parts.length*14:0;
 
         marks.forEach(
             m => m.hidden=true
@@ -1501,7 +1562,8 @@ function tick(now,meta){
 
         const n = parts.length;
 
-        bar.value = Math.min(28,n*14)+elapsed;
+        bar.max=n<3?42:14;
+        bar.value=(n<3?n*14:0)+elapsed;
 
         status.textContent =
 
@@ -1686,7 +1748,7 @@ function tick(now,meta){
 
             ].join("\n");
 
-            result.append(info);
+            result.querySelector("details").append(info);
 
             return;
         }
@@ -1695,12 +1757,7 @@ function tick(now,meta){
 
         reset("Qëndro në pozicion");
 
-        bar.value = Math.min(
-
-            28,
-
-            parts.length*14
-        );
+        bar.value=parts.length<3?parts.length*14:0;
 
     } catch(e){
 
